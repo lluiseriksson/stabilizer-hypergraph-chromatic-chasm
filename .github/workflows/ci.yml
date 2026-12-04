@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Run AST-audited zero-float verification and pytest
+        run: |
+          python scripts/verify_stabilizer_chromatic.py
+          pytest -v
+
+      - name: Install Lean 4.36.0 via elan and typecheck
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean -DwarningAsError=true -o lean/StabilizerChromaticChasm.olean lean/StabilizerChromaticChasm.lean
+          LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean
+          rm -f lean/StabilizerChromaticChasm.olean

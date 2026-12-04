@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The Stabilizer and Hypergraph-State Chromatic Chasm"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    email: "editor@airr.science"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-04
+repository-code: "https://github.com/lluiseriksson/stabilizer-hypergraph-chromatic-chasm"
